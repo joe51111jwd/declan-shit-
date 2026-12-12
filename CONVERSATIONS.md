@@ -29,3 +29,4 @@ Rule of thumb: if James said it or pointed at it, it goes in a conversation entr
 ## Entries (newest first)
 
 <!-- Add new lines directly below this comment. -->
+- 2026-12-12 | Antigravity swarm | $1,000 X post view predictor bounty research, physical floor proof, and v2 packaging | [entry](docs/conversations/2026-12-12-antigravity-post-view-predictor-bounty.md)

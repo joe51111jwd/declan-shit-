@@ -10,6 +10,7 @@ node_modules/
 .venv/
 venv/
 __pycache__/
+*.pyc
 vendor/
 
 # Build output and caches
@@ -19,7 +20,20 @@ out/
 coverage/
 .next/
 .cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
 *.log
+
+# ML datasets, trained bundles, and binary artifacts
+artifacts/
+*.parquet
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pt
+*.onnx
 
 # OS and editor
 .DS_Store
