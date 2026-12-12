@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-view-predictor"
+version = "1.0.0"
+description = "Leak-free, multi-family distributional pre-publication X post view predictor with exact 1/max(Y,10) Bayes decoding."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",
+    "xgboost>=2.1",
+    "pydantic>=2.7",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+nlp = [
+    "fastembed>=0.5",
+    "onnxruntime>=1.18",
+]
+neural = [
+    "torch>=2.4",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "pyarrow>=16.0",
+]
+
+[project.scripts]
+x-view-predictor = "x_view_predictor.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::UserWarning:fastembed",
+]
